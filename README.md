@@ -87,6 +87,7 @@ The script:
 | DT model string | Firmware subdir |
 | --- | --- |
 | Qualcomm Technologies, Inc. Glymur CRD | `qcom/glymur` |
+| ASUS Zenbook A14 (UX3407NA) | `qcom/glymur/ASUSTeK/UX3407NA` |
 | ASUS Zenbook A16 (UX3607OA) | `qcom/glymur/ASUSTeK/UX3607OA` |
 | HP EliteBook X G2q 14 AI | `qcom/glymur/hp/elitebook-x-g2q` |
 | Lenovo Yoga Slim 7x Gen 11 | `qcom/glymur/LENOVO/83QR` |

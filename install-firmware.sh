@@ -46,6 +46,7 @@ model_to_fw_subdir() {
     case "$1" in
         # X Elite 2 (SM8480 / Hexagon V81)
         "Qualcomm Technologies, Inc. Glymur CRD")   echo "qcom/glymur" ;;
+        "ASUS Zenbook A14 (UX3407NA)")              echo "qcom/glymur/ASUSTeK/UX3407NA" ;;
         "ASUS Zenbook A16 (UX3607OA)")              echo "qcom/glymur/ASUSTeK/UX3607OA" ;;
         "HP EliteBook X G2q 14 AI")                 echo "qcom/glymur/hp/elitebook-x-g2q" ;;
         "Lenovo Yoga Slim 7x Gen 11")               echo "qcom/glymur/LENOVO/83QR" ;;
@@ -80,7 +81,7 @@ model_to_fw_subdir() {
 # Signed kernel firmware stays OEM-specific in model_to_fw_subdir().
 model_to_dsp_subdir() {
     case "$1" in
-        *Glymur*|"ASUS Zenbook A16 (UX3607OA)"|"HP EliteBook X G2q 14 AI"|"Lenovo Yoga Slim 7x Gen 11")
+        *Glymur*|"ASUS Zenbook A14 (UX3407NA)"|"ASUS Zenbook A16 (UX3607OA)"|"HP EliteBook X G2q 14 AI"|"Lenovo Yoga Slim 7x Gen 11")
             echo "glymur/dsp/cdsp" ;;
         *Mahua*|"Lenovo ThinkPad T14s Gen 7 (LCD)")
             echo "mahua/dsp/cdsp" ;;
@@ -97,7 +98,7 @@ model_to_dsp_subdir() {
 #   8480 → Hexagon V81 (X Elite 2 / Glymur / Mahua / Kolambo)
 model_to_soc_tree() {
     case "$1" in
-        *Glymur*|*Mahua*|*Kolambo*|"ASUS Zenbook A16 (UX3607OA)"|"HP EliteBook X G2q 14 AI"|"Lenovo Yoga Slim 7x Gen 11"|"Lenovo ThinkPad T14s Gen 7 (LCD)")
+        *Glymur*|*Mahua*|*Kolambo*|"ASUS Zenbook A14 (UX3407NA)"|"ASUS Zenbook A16 (UX3607OA)"|"HP EliteBook X G2q 14 AI"|"Lenovo Yoga Slim 7x Gen 11"|"Lenovo ThinkPad T14s Gen 7 (LCD)")
             echo "8480" ;;
         *X1E80100*|*X1E001DE*|"ASUS Vivobook S 15"|"ASUS Zenbook A14 (UX3407RA)"|Dell*|HONOR*|"HP EliteBook Ultra G1q"|"HP Omnibook X 14-fe0"|"Lenovo Yoga Slim 7x"|"Lenovo ThinkPad T14s Gen 6 (LCD)"|"Lenovo ThinkPad T14s Gen 6 (OLED)"|"Medion SPRCHRGD 14 S1"|Microsoft*)
             echo "8380" ;;
@@ -199,8 +200,7 @@ stage_soc() {
     while IFS= read -r -d '' f; do
         cp -n "$f" "$dsp/"
     done < <(find extracted -type f -path "*_${soc}_*" \
-                  \( -iname 'lib*skel*.so' -o -iname 'libQnnHtp*.so' \
-                     -o -iname 'libSnpeHtp*.so' -o -iname 'fastrpc_shell_*' \) \
+                  \( -iname '*.so' -o -iname '*.so.*' -o -iname 'fastrpc_shell_*' \) \
                   -print0)
     echo "       $soc: $(find $fw -type f | wc -l) fw / $(find $dsp -type f | wc -l) dsp"
 }
@@ -222,6 +222,7 @@ fi
 if [[ "$MACHINE" == "all" ]]; then
     ALL_MACHINES=(
         "Qualcomm Technologies, Inc. Glymur CRD"
+        "ASUS Zenbook A14 (UX3407NA)"
         "ASUS Zenbook A16 (UX3607OA)"
         "HP EliteBook X G2q 14 AI"
         "Lenovo Yoga Slim 7x Gen 11"
