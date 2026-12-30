@@ -200,8 +200,7 @@ stage_soc() {
     while IFS= read -r -d '' f; do
         cp -n "$f" "$dsp/"
     done < <(find extracted -type f -path "*_${soc}_*" \
-                  \( -iname 'lib*skel*.so' -o -iname 'libQnnHtp*.so' \
-                     -o -iname 'libSnpeHtp*.so' -o -iname 'fastrpc_shell_*' \) \
+                  \( -iname '*.so' -o -iname '*.so.*' -o -iname 'fastrpc_shell_*' \) \
                   -print0)
     echo "       $soc: $(find $fw -type f | wc -l) fw / $(find $dsp -type f | wc -l) dsp"
 }
